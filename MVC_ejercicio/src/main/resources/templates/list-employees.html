@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Empleados</title>
+</head>
+<body>
+<h1>Empleados</h1>
+<a href="/employee/new">Agregar Empleado</a>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Email</th>
+        <th>Acciones</th>
+    </tr>
+    <tr th:each="employee : ${employees}">
+        <td th:text="${employee.id}"></td>
+        <td th:text="${employee.firstName}"></td>
+        <td th:text="${employee.lastName}"></td>
+        <td th:text="${employee.email}"></td>
+        <td>
+            <a th:href="@{/employee/edit/{id}(id=${employee.id})}">Editar</a>
+            <a th:href="@{/employee/delete/{id}(id=${employee.id})}" onclick="return confirm('¿Seguro?')">Eliminar</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
